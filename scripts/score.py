@@ -1,10 +1,4 @@
-from arabic_helper.text import Letter, split_letters
-
-TATWEEL = "\u0640"
-
-
-def is_arabic_letter(char: str) -> bool:
-    return ("\u0621" <= char <= "\u064a" or char == "\u0671") and char != TATWEEL
+from arabic_helper.text import TATWEEL, Letter, is_arabic_letter, split_letters
 
 
 def split_words(text: str) -> list[list[Letter]]:

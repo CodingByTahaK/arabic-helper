@@ -1,0 +1,91 @@
+/* No external fonts: system fonts only, so the page works offline. */
+:root {
+  --text: #1f2328;
+  --muted: #59636e;
+  --border: #c9d1d9;
+  --accent: #1f6feb;
+  --background: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  line-height: 1.5;
+}
+
+main {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+h1 {
+  font-size: 1.5rem;
+  margin: 0 0 1.5rem;
+}
+
+label,
+button {
+  display: flex;
+  gap: 0.75rem;
+  align-items: baseline;
+}
+
+label {
+  margin: 1.25rem 0 0.4rem;
+  font-weight: 600;
+}
+
+[lang="ar"] {
+  font-family: "Noto Naskh Arabic", "Amiri", "Geeza Pro", "Traditional Arabic", "Arial", serif;
+}
+
+h1 [lang="ar"],
+label [lang="ar"],
+button [lang="ar"] {
+  color: var(--muted);
+  font-weight: normal;
+}
+
+textarea {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  /* Larger Arabic text so the marks are readable. */
+  font-size: 1.75rem;
+  line-height: 2.2;
+  resize: vertical;
+}
+
+textarea:focus,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+button {
+  margin-top: 1rem;
+  padding: 0.6rem 1.2rem;
+  border: none;
+  border-radius: 6px;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+button [lang="ar"] {
+  color: #ffffff;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}

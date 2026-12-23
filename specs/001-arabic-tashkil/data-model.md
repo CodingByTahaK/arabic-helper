@@ -29,8 +29,13 @@ One base character from the input plus the marks attached to it.
 | Field | Meaning |
 |-------|---------|
 | `char` | The base character (Arabic letter or any other character) |
-| `user_marks` | Marks the user typed after it, in order (may be empty) |
-| `model_marks` | Marks the model predicted (Arabic letters only) |
+| `user_marks` | Marks that follow the character in the text it was split from, in order (may be empty) |
+
+There is no separate field for the model's marks. The user's text and the model's output are each
+split into their own list of `Letter`s, and `merge_marks(user, model)` compares them letter by
+letter. In the user's list `user_marks` holds the marks the user typed; in the model's list the same
+field holds the marks the model predicted. Both lists must have the same characters in the same
+order, or `merge_marks` raises `ValueError`.
 
 **Marks handled**: fatha U+064E, damma U+064F, kasra U+0650, sukun U+0652, shadda U+0651, and
 tanween fath U+064B, damm U+064C, kasr U+064D. Any other combining mark (for example, Quranic

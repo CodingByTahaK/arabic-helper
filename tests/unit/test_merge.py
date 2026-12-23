@@ -1,6 +1,6 @@
 """Tests for merge_marks (T024; implemented by the maintainer in T026).
 
-Rules: data-model.md "Letter" merge-rule table (Letter.user_marks, Letter.model_marks) and the
+Rules: data-model.md "Letter" merge-rule table (Letter.user_marks in both lists) and the
 note under it. merge_marks takes the letters of the user's text and the letters of the model's
 output (same characters, marks in each Letter's user_marks) and returns the merged letters.
 Marks inside a letter are compared as sets.
