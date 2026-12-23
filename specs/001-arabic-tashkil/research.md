@@ -89,13 +89,19 @@ sentence. Mishkal's CATT flag comes from it being equally weak on both sets, not
 **Selection rule output**: libtashkeel (the smallest model at or above 90% on WikiNews), with a
 note that it has a possible training overlap with WikiNews.
 
-**Chosen model: ichkil (maintainer override).** The selection rule above picked libtashkeel. The
-maintainer overrode it because libtashkeel was flagged for possible WikiNews overlap (its drop from
-WikiNews to CATT is 9.0 points against a median of about 5) and scored below 90% on the CATT set
-(88.4%). ichkil is the only model above 90% on both public test sets (96.6% on WikiNews, 91.6% on
-CATT), it ranks first on the average, and it is well within the 2-second limit. The selection rule
-is kept unchanged; this is a recorded, one-off override, not a change to the rule. ichkil meets the
-90% target in SC-003.
+**Chosen model: ichkil (maintainer override, final).** The selection rule above picked
+libtashkeel. The maintainer overrode it for two reasons:
+
+- ichkil leads libtashkeel on the CATT set by 3.2 points on the original scores (91.6% against
+  88.4%) and by 3.5 points on the adjusted scores from the sensitivity check below (96.0% against
+  92.5%).
+- libtashkeel is flagged for possible WikiNews overlap, both originally (its drop from WikiNews to
+  CATT is 9.0 points against a median of about 5) and after the adjustment (4.9 points against a
+  median of 0.7).
+
+On the adjusted scores both models pass 90% on both public test sets. ichkil also ranks first on
+the average and is well within the 2-second limit. The selection rule is kept unchanged; this is a
+recorded, one-off override, not a change to the rule. ichkil meets the 90% target in SC-003.
 
 **Why ichkil scores lower on CATT without case endings (91.2%) than with them (91.6%)**: dropping the
 last letter of each word removes ichkil's stronger letters on this set. On CATT it gets 93.3% of
@@ -107,6 +113,39 @@ these account for 63% of ichkil's errors on non-final letters. WikiNews marks th
 consistently (3 of 13,623 bare), which is why ichkil's no-CE score there is higher than its CE
 score, as expected. The gap on CATT reflects the reference's marking style, not a weakness on case
 endings; it likely lowers every model's CATT score that marks these vowels.
+
+### Sensitivity check: CATT without unmarked short vowels before long vowels
+
+Run on 2026-12-22 with `uv run --group benchmark python scripts/sensitivity_catt.py`. On the CATT
+set only, it skips every letter that is bare in the reference and followed, in the same word, by
+ا, و, ي or ى. The rule looks only at the reference, so the same 2,767 letters are skipped for every
+model; word-final letters are never skipped. It is approximate: a few of those letters may be bare
+for another reason. `scripts/score.py`, the benchmark table above and the selection rule are
+unchanged, and this check does not change the chosen model.
+
+| Model | WikiNews | CATT | CATT adjusted | CATT no CE | CATT no CE adjusted | Letters skipped | Flag (original) | Flag (adjusted) |
+|---|---|---|---|---|---|---|---|---|
+| ichkil | 96.6% | 91.6% | 96.0% | 91.2% | 96.7% | 2767 | — | — |
+| catt | 94.2% | 89.3% | 93.5% | 89.5% | 94.8% | 2767 | — | — |
+| libtashkeel | 97.4% | 88.4% | 92.5% | 89.5% | 94.8% | 2767 | WikiNews | WikiNews |
+| mishkal | 80.9% | 79.9% | 83.1% | 84.1% | 88.4% | 2767 | CATT | — |
+
+Flags are recalculated with the same rule, using the adjusted CATT scores (case endings counted).
+Adjusted gaps (WikiNews − CATT): ichkil +0.7, catt +0.7, libtashkeel +4.9, mishkal −2.2 points;
+median +0.7.
+
+What it shows:
+
+- Every model gains 3–4 points on CATT, so the marking convention was lowering all of them, not
+  only ichkil. The CATT model does not gain more than the others.
+- ichkil's no-CE score is now above its CE score (96.7% vs 96.0%), as on WikiNews. This confirms
+  that the earlier dip came from the reference's marking style.
+- libtashkeel keeps its WikiNews overlap flag: its gap is 4.9 points against a median of 0.7.
+- Mishkal loses its CATT flag (2.9 points below the median, just inside the 3-point rule).
+- On adjusted scores libtashkeel passes 90% on CATT (92.5%), so both it and ichkil pass 90% on
+  both public sets. ichkil still leads it on CATT by 3.5 points (96.0%), and libtashkeel still has
+  the highest WikiNews score (97.4% against ichkil's 96.6%). The override above uses these adjusted
+  figures.
 
 ## 2. Test sets
 
