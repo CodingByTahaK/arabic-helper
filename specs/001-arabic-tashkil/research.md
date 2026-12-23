@@ -1,7 +1,7 @@
 # Research: Add Tashkil to Arabic Text
 
-This file only shortlists models and settles design decisions. It does not benchmark anything. The
-benchmark is an early task in `tasks.md`, run after the maintainer writes `scripts/score.py`.
+This file shortlists models and settles design decisions. The benchmark itself is a task in
+`tasks.md` (T019, T020); its results and the chosen model are recorded in §1 "Benchmark results".
 
 ## 1. Model shortlist
 
@@ -66,6 +66,47 @@ the learner set never change the ranking.
 
 Results (all three test sets, with and without case endings, plus speed, size and any overlap
 flags) are recorded in this file under a "Benchmark results" heading when the benchmark task runs.
+
+### Benchmark results
+
+Run on 2026-12-22 with `uv run --group benchmark python scripts/benchmark.py` on a laptop CPU. The
+learner set was not ready, so it was skipped. "CE" means case endings. `scripts/score.py` was
+changed after this run to also count alef wasla (ٱ) as an Arabic letter; neither test set contains
+it, so the numbers are unaffected.
+
+| Rank | Model | Size (MB) | Time (s) | WikiNews | WikiNews no CE | CATT | CATT no CE | Learner | Learner no CE | Average | Overlap flag | Fallback lines |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | ichkil | 22.3 | 0.008 | 96.6% | 97.9% | 91.6% | 91.2% | — | — | 94.1% | — | 0 |
+| 2 | libtashkeel | 4.8 | 0.007 | 97.4% | 98.9% | 88.4% | 89.5% | — | — | 92.9% | WikiNews | 0 |
+| 3 | catt | 78.0 | 0.024 | 94.2% | 96.2% | 89.3% | 89.5% | — | — | 91.8% | — | 0 |
+| 4 | mishkal | 86.7 | 0.015 | 80.9% | 86.5% | 79.9% | 84.1% | — | — | 80.4% | CATT | 4 |
+
+WikiNews and CATT columns count case endings unless marked "no CE". Rank is the plain average of
+WikiNews and CATT with case endings; overlap flags never change it. Fallback lines: the model
+changed letters, so the line is scored as typed. Time is the median of 10 runs on one 20-word
+sentence. Mishkal's CATT flag comes from it being equally weak on both sets, not from overlap.
+
+**Selection rule output**: libtashkeel (the smallest model at or above 90% on WikiNews), with a
+note that it has a possible training overlap with WikiNews.
+
+**Chosen model: ichkil (maintainer override).** The selection rule above picked libtashkeel. The
+maintainer overrode it because libtashkeel was flagged for possible WikiNews overlap (its drop from
+WikiNews to CATT is 9.0 points against a median of about 5) and scored below 90% on the CATT set
+(88.4%). ichkil is the only model above 90% on both public test sets (96.6% on WikiNews, 91.6% on
+CATT), it ranks first on the average, and it is well within the 2-second limit. The selection rule
+is kept unchanged; this is a recorded, one-off override, not a change to the rule. ichkil meets the
+90% target in SC-003.
+
+**Why ichkil scores lower on CATT without case endings (91.2%) than with them (91.6%)**: dropping the
+last letter of each word removes ichkil's stronger letters on this set. On CATT it gets 93.3% of
+word-final letters right but only 91.2% of the other letters. The main cause is an annotation
+convention in the CATT reference: it often leaves the short vowel before a long vowel letter
+unmarked (for example `سَطا`, `لُصوصٌ`, `الدِّفاعِ`). Of the 9,496 letters where ichkil writes the
+short vowel that matches a following ا, و, ي or ى, the CATT reference leaves 2,525 (27%) bare, and
+these account for 63% of ichkil's errors on non-final letters. WikiNews marks these vowels
+consistently (3 of 13,623 bare), which is why ichkil's no-CE score there is higher than its CE
+score, as expected. The gap on CATT reflects the reference's marking style, not a weakness on case
+endings; it likely lowers every model's CATT score that marks these vowels.
 
 ## 2. Test sets
 

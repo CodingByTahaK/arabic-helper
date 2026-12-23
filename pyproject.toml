@@ -20,8 +20,12 @@ dev = [
     "pytest>=8",   # runs the tests (constitution VI)
     "httpx>=0.27", # required by FastAPI's TestClient
 ]
-# Benchmark-only packages; filled in by T014, never installed for normal use.
-benchmark = []
+# Benchmark-only packages, never installed for normal use (research.md §1).
+# CATT and libtashkeel need no package: their ONNX files are downloaded by scripts/candidates/.
+benchmark = [
+    "ichkil==1.1.0",  # loads and checks ichkil's ONNX model (pulls in huggingface-hub)
+    "mishkal==0.4.1", # rule-based baseline; GPL-3.0, so never imported by src/
+]
 
 [build-system]
 requires = ["uv_build>=0.8,<0.12"]
