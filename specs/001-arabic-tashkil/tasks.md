@@ -54,14 +54,14 @@ are done.
 ### Splitting letters and marks (shared by scoring and merging)
 
 - [X] T006 [AI] Write failing tests in `tests/unit/test_split.py` for `split_letters(text) -> list[Letter]` and `join_letters(letters) -> str` in `src/arabic_helper/text.py`. Cases: bare word; fully vowelled word; shadda + fatha on one letter (input in either order); Latin, digits, punctuation, spaces and line breaks pass through as `Letter`s with no marks; tatweel and Quranic marks are kept unchanged (`data-model.md Letter.char`, `Letter.user_marks`); Persian and Urdu letters outside the Arabic range (for example, پ, گ, ڈ) are non-Arabic `Letter`s; a mark at the very start of the string with no base letter; round trip `join_letters(split_letters(s)) == s` up to mark order
-- [ ] T007 [MAINTAINER] Implement `split_letters` and `join_letters` (plus a small `Letter` dataclass with `data-model.md Letter.char` and `Letter.user_marks`) in `src/arabic_helper/text.py` so T006 passes. Hints:
+- [X] T007 [MAINTAINER] Implement `split_letters` and `join_letters` (plus a small `Letter` dataclass with `data-model.md Letter.char` and `Letter.user_marks`) in `src/arabic_helper/text.py` so T006 passes. Hints:
   - `unicodedata.combining(c)` is non-zero for combining marks, but only the eight marks listed in data-model.md are "handled"; other combining marks must still stay attached to their letter.
   - Unicode puts shadda *after* fatha/damma/kasra in canonical order (`unicodedata.normalize("NFC", …)`); decide whether marks are kept as typed or normalised, and make the round-trip test agree.
   - Decide what a leading mark with no base letter attaches to; the test from T006 records your choice.
 
 ### Scoring script
 
-- [ ] T008 [AI] Write failing tests in `tests/unit/test_score.py` for `letter_accuracy(reference: str, predicted: str, case_endings: bool) -> float` in `scripts/score.py`. Cases: identical text → 1.0; one wrong vowel in a 10-letter text → 0.9; "no mark" vs "no mark" counts as correct; wrong mark only on a word's last letter → lower with case endings, 1.0 without; spaces, punctuation and digits are not scored; a word followed by punctuation (`كتاب،`) still has its last Arabic letter found; reference and predicted with different bare letters → raises a clear error naming the first mismatch. Definition: research.md §2 "Accuracy definition"
+- [X] T008 [AI] Write failing tests in `tests/unit/test_score.py` for `letter_accuracy(reference: str, predicted: str, case_endings: bool) -> float` in `scripts/score.py`. Cases: identical text → 1.0; one wrong vowel in a 10-letter text → 0.9; "no mark" vs "no mark" counts as correct; wrong mark only on a word's last letter → lower with case endings, 1.0 without; spaces, punctuation and digits are not scored; a word followed by punctuation (`كتاب،`) still has its last Arabic letter found; reference and predicted with different bare letters → raises a clear error naming the first mismatch. Definition: research.md §2 "Accuracy definition"
 - [ ] T009 [MAINTAINER] Implement `letter_accuracy` in `scripts/score.py`, using `split_letters` from T007, so T008 passes. Hints:
   - Compare the *set* of handled marks per letter so mark order cannot cause false errors.
   - "Last Arabic letter of a word": think about which letter ends the word when punctuation, tatweel or a non-Arabic character follows it.
