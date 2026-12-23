@@ -30,3 +30,33 @@ def split_letters(text: str) -> list[Letter]:
 
 def join_letters(letters: list[Letter]) -> str:
     return "".join(letter.char + letter.user_marks for letter in letters)
+
+
+SHADDA = "\u0651"
+SUKUN = "\u0652"
+TATWEEL = "\u0640"
+
+
+def is_arabic_letter(char: str) -> bool:
+    """True for standard Arabic letters, not Persian or Urdu ones."""
+    in_range = "\u0621" <= char <= "\u064a" or char == "\u0671"
+    return in_range and char != TATWEEL
+
+
+def merge_marks(user: list[Letter], model: list[Letter]) -> list[Letter]:
+    """Add the model's marks, but never change a mark the user typed."""
+    if [letter.char for letter in user] != [letter.char for letter in model]:
+        raise ValueError("The model's letters do not match the user's letters")
+
+    merged = []
+    for typed, guess in zip(user, model):
+        marks = typed.user_marks
+        if is_arabic_letter(typed.char):
+            if marks == "":
+                marks = guess.user_marks
+            elif set(marks) == {SHADDA}:
+                marks += "".join(
+                    mark for mark in guess.user_marks if mark not in (SHADDA, SUKUN)
+                )
+        merged.append(Letter(typed.char, marks))
+    return merged
