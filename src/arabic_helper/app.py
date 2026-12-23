@@ -13,10 +13,22 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 from arabic_helper import model
-from arabic_helper.text import Letter, join_letters, merge_marks, split_letters
+from arabic_helper.text import (
+    MAX_LENGTH,
+    Letter,
+    check_input,
+    join_letters,
+    merge_marks,
+    split_letters,
+)
 
 STATIC_DIR = Path(__file__).parent / "static"
 log = logging.getLogger("arabic_helper")
+
+GETTING_STARTED = {
+    "en": "Paste some Arabic text above, then press Add vowels.",
+    "ar": "الصق نصًّا عربيًّا في الأعلى، ثم اضغط «أضف التشكيل».",
+}
 
 ERROR_MESSAGE = {
     "en": "Something went wrong while adding vowels. Please try again.",
@@ -47,8 +59,36 @@ def add_vowels(text: str) -> str:
     return join_letters(merge_marks(user, aligned))
 
 
+def arabic_digits(number: int) -> str:
+    return str(number).translate(str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩"))
+
+
+def too_long_message(length: int) -> dict:
+    return {
+        "en": (
+            f"This text has {length:,} characters. The limit is {MAX_LENGTH:,}. "
+            "Please shorten it; nothing was cut off."
+        ),
+        "ar": (
+            f"يحتوي هذا النص على {arabic_digits(length)} حرفًا، "
+            f"والحد الأقصى {arabic_digits(MAX_LENGTH)}. يُرجى تقصيره؛ لم يُحذف شيء."
+        ),
+    }
+
+
 @app.post("/api/tashkil")
 def tashkil(request: TashkilRequest):
+    status = check_input(request.text)
+    if status in ("empty", "no_arabic"):
+        return {"status": status, "message": GETTING_STARTED}
+    if status == "too_long":
+        length = len(request.text)
+        return {
+            "status": status,
+            "length": length,
+            "limit": MAX_LENGTH,
+            "message": too_long_message(length),
+        }
     try:
         result = add_vowels(request.text)
     except Exception as error:

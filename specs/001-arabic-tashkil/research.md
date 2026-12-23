@@ -246,7 +246,7 @@ the CATT set, which the authors put down to GPT-4 having been trained on WikiNew
 | onnxruntime | Runs the model on CPU (and GPU if present) without a full deep-learning framework, keeping the install small |
 | numpy | Model inputs and outputs are arrays; onnxruntime requires it anyway |
 | pytest (dev) | Runs the tests (constitution VI) |
-| httpx (dev) | Required by FastAPI's TestClient for API tests |
+| httpx2 (dev) | Required by FastAPI's TestClient for API tests (Starlette 1.x deprecates plain httpx for it) |
 
 Benchmark-only packages (for example, Mishkal) go in an optional `benchmark` dependency group so
 they are never installed for normal use.

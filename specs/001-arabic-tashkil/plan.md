@@ -17,7 +17,7 @@ kept by stripping marks before the model runs and merging the user's marks back 
 
 **Language/Version**: Python 3.11+, managed with `uv`
 
-**Primary Dependencies**: FastAPI, uvicorn, onnxruntime, numpy (dev: pytest, httpx). Each one is
+**Primary Dependencies**: FastAPI, uvicorn, onnxruntime, numpy (dev: pytest, httpx2). Each one is
 justified in [research.md](./research.md#3-dependencies)
 
 **Storage**: None. No database and no user text saved. The model file is cached in a git-ignored

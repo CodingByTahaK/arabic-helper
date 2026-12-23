@@ -4,6 +4,8 @@ version = "0.1.0"
 description = "Add tashkil (short vowels) to Arabic text, locally on the CPU"
 readme = "README.md"
 requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
 # Each dependency is justified in specs/001-arabic-tashkil/research.md §3.
 dependencies = [
     "fastapi>=0.115",    # serves the page and POST /api/tashkil, with request validation
@@ -18,7 +20,7 @@ arabic-helper = "arabic_helper.__main__:main"
 [dependency-groups]
 dev = [
     "pytest>=8",   # runs the tests (constitution VI)
-    "httpx>=0.27", # required by FastAPI's TestClient
+    "httpx2>=2.18", # required by FastAPI's TestClient (Starlette 1.x prefers it over httpx)
 ]
 # Benchmark-only packages, never installed for normal use (research.md §1).
 # CATT and libtashkeel need no package: their ONNX files are downloaded by scripts/candidates/.

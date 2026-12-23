@@ -158,12 +158,12 @@ Arabic characters. Each shows the right message and the input is untouched.
 
 ### Implementation for User Story 3
 
-- [ ] T036 [US3] [MAINTAINER] Implement `check_input` in `src/arabic_helper/text.py` so T034 passes, using `data-model.md InputText.text`, `InputText.length` and `InputText.has_arabic` and the check order there. Hints:
+- [X] T036 [US3] [MAINTAINER] Implement `check_input` in `src/arabic_helper/text.py` so T034 passes, using `data-model.md InputText.text`, `InputText.length` and `InputText.has_arabic` and the check order there. Hints:
   - The order of checks is part of the spec; the "2,001 characters of English" test only passes in one order.
   - `str.strip()` handles the whitespace-only case, but the length check must use the original, unstripped text.
   - Write `has_arabic` from the letter range in data-model.md; watch for the one character inside that range that is not a letter.
-- [ ] T037 [US3] [AI] In `src/arabic_helper/app.py`, call `check_input` first and return the bilingual `empty`, `no_arabic` or `too_long` response from contracts/http-api.md without calling the model, with fields `data-model.md Message.status`, `Message.en`, `Message.ar`, and `Message.length` and `Message.limit` on `too_long` only. Makes T035 pass
-- [ ] T038 [US3] [AI] In `src/arabic_helper/static/app.js` and `index.html`, add the message area and a live `n / 2,000` counter that turns highlighted when over the limit. Count characters with `[...text].length` so the page and server agree (`data-model.md InputText.length`). Show server messages; never change the input box or clear the result on a message (contracts/ui.md "Behaviour")
+- [X] T037 [US3] [AI] In `src/arabic_helper/app.py`, call `check_input` first and return the bilingual `empty`, `no_arabic` or `too_long` response from contracts/http-api.md without calling the model, with fields `data-model.md Message.status`, `Message.en`, `Message.ar`, and `Message.length` and `Message.limit` on `too_long` only. Makes T035 pass
+- [X] T038 [US3] [AI] In `src/arabic_helper/static/app.js` and `index.html`, add the message area and a live `n / 2,000` counter that turns highlighted when over the limit. Count characters with `[...text].length` so the page and server agree (`data-model.md InputText.length`). Show server messages; never change the input box or clear the result on a message (contracts/ui.md "Behaviour")
 
 **Checkpoint**: All three stories work independently
 
@@ -171,9 +171,9 @@ Arabic characters. Each shows the right message and the input is untouched.
 
 ## Phase 6: Polish & Cross-Cutting Concerns
 
-- [ ] T039 [P] [AI] Write `tests/integration/test_offline.py`: with the model cached, block outbound sockets (monkeypatch `socket.socket.connect` to raise for non-loopback addresses) and check that `POST /api/tashkil` still succeeds (FR-012)
-- [ ] T040 [P] [AI] Write `README.md`: what it does; requirements (Python 3.11+, uv, no GPU); the one command `uv run arabic-helper`; first run needs internet once for the model; optional `.env` settings; how to run tests, `scripts/score_cli.py` and `scripts/benchmark.py`; the limitation from research.md §4; data sources and licences (WikiNews committed with permission; CATT set downloaded, not committed; learner set licences)
-- [ ] T041 [AI] Run `uv run pytest` and the automated checks in quickstart.md and fix any failures in AI-owned files; report failures in MAINTAINER files to the maintainer instead of fixing them
+- [X] T039 [P] [AI] Write `tests/integration/test_offline.py`: with the model cached, block outbound sockets (monkeypatch `socket.socket.connect` to raise for non-loopback addresses) and check that `POST /api/tashkil` still succeeds (FR-012)
+- [X] T040 [P] [AI] Write `README.md`: what it does; requirements (Python 3.11+, uv, no GPU); the one command `uv run arabic-helper`; first run needs internet once for the model; optional `.env` settings; how to run tests, `scripts/score_cli.py` and `scripts/benchmark.py`; the limitation from research.md §4; data sources and licences (WikiNews committed with permission; CATT set downloaded, not committed; learner set licences)
+- [X] T041 [AI] Run `uv run pytest` and the automated checks in quickstart.md and fix any failures in AI-owned files; report failures in MAINTAINER files to the maintainer instead of fixing them
 - [ ] T042 [MAINTAINER] Do the 10 manual checks in quickstart.md on a fresh clone, including check 10 (offline). Also time one person who has not used the app going from opening the page to copying a vowelled sentence, using only the on-screen text; it must take under 1 minute (SC-006). Note any failures in `specs/001-arabic-tashkil/research.md` under "Benchmark results" or as new tasks
 
 ---

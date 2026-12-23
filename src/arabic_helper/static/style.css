@@ -5,6 +5,9 @@
   --border: #c9d1d9;
   --accent: #1f6feb;
   --background: #ffffff;
+  --error: #b42318;
+  --error-border: #f1b5ae;
+  --error-background: #fef3f2;
 }
 
 * {
@@ -124,4 +127,30 @@ button.secondary {
 button:disabled {
   opacity: 0.6;
   cursor: wait;
+}
+
+.counter {
+  margin: 0 0 0.25rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.counter.over {
+  color: var(--error);
+  font-weight: 600;
+}
+
+.message {
+  margin-top: 0.6rem;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--error-border);
+  border-radius: 6px;
+  background: var(--error-background);
+}
+
+.message[hidden] {
+  display: none;
+}
+
+.message p {
+  margin: 0;
 }

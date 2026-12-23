@@ -10,9 +10,12 @@
   <main>
     <h1>Arabic Helper <span lang="ar" dir="rtl">مساعد العربية</span></h1>
 
-    <label for="input">Arabic text <span lang="ar" dir="rtl">النص العربي</span></label>
+    <div class="row">
+      <label for="input">Arabic text <span lang="ar" dir="rtl">النص العربي</span></label>
+      <span id="counter" class="hint counter" aria-live="polite">0 / 2,000</span>
+    </div>
     <textarea id="input" lang="ar" dir="rtl" rows="5" spellcheck="false"
-              aria-describedby="tip"></textarea>
+              aria-describedby="tip counter"></textarea>
     <p id="tip" class="hint">
       Tip: full sentences give better results than single words.
       <span lang="ar" dir="rtl">نصيحة: الجمل الكاملة تعطي نتائج أفضل من الكلمات المفردة.</span>
@@ -21,6 +24,11 @@
     <button id="add-vowels" type="button">
       Add vowels <span lang="ar" dir="rtl">أضف التشكيل</span>
     </button>
+
+    <div id="message" class="message" role="status" aria-live="polite" hidden>
+      <p id="message-en"></p>
+      <p id="message-ar" lang="ar" dir="rtl"></p>
+    </div>
 
     <div class="row">
       <label for="result">With vowels <span lang="ar" dir="rtl">مع التشكيل</span></label>

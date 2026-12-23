@@ -12,7 +12,7 @@ How to run the feature and check that it works. Details of the endpoint and page
 ## Start
 
 ```bash
-git clone <repo> && cd arabic-helper
+git clone https://github.com/CodingByTahaK/arabic-helper.git && cd arabic-helper
 uv run arabic-helper
 ```
 
@@ -37,11 +37,14 @@ Open http://127.0.0.1:8000. Optional settings (port, model folder) go in `.env`;
 ## Automated checks
 
 ```bash
-uv run pytest                      # unit, API and speed tests
+uv run pytest                      # unit, API, offline and speed tests
 uv run python scripts/score_cli.py --reference REF --predicted PRED  # accuracy, with and without case endings
-uv run python scripts/benchmark.py # compare shortlisted models (needs: uv sync --group benchmark)
+uv run --group benchmark python scripts/benchmark.py          # compare the shortlisted models
+uv run --group benchmark python scripts/sensitivity_catt.py   # CATT sensitivity check
 ```
 
-Expected: all tests pass; the speed test confirms one sentence under 2 s on CPU; the score script
-prints six figures (WikiNews, CATT benchmark and learner set, each with and without case endings);
-the benchmark report also shows any training-overlap flags.
+Expected: all tests pass (the model, speed and offline tests are skipped until the model has been
+downloaded); the speed test confirms one sentence under 2 s on CPU; the score script prints two
+figures, with and without case endings. The benchmark report shows six accuracy figures per model
+(WikiNews, CATT benchmark and learner set, each with and without case endings; the learner set is
+skipped until `data/learner_set.tsv` exists), plus any training-overlap flags.
