@@ -45,6 +45,10 @@ marks) is kept unchanged and is never added by the model.
 | Nothing | Model's marks |
 | Non-Arabic character | Unchanged |
 
+A letter the user left bare always gets the model's marks, even when the rest of the text is fully
+vowelled. So a fully vowelled input is not guaranteed to come back identical (for example, the model
+may add a mark to a long-vowel letter); only the marks the user typed are guaranteed to stay.
+
 ## VowelledResult
 
 | Field | Meaning | Rules |

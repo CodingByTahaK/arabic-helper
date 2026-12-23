@@ -53,8 +53,8 @@ are done.
 
 ### Splitting letters and marks (shared by scoring and merging)
 
-- [ ] T006 [AI] Write failing tests in `tests/unit/test_split.py` for `split_letters(text) -> list[Letter]` and `join_letters(letters) -> str` in `src/arabic_helper/text.py`. Cases: bare word; fully vowelled word; shadda + fatha on one letter (input in either order); Latin, digits, punctuation, spaces and line breaks pass through as `Letter`s with no marks; tatweel and Quranic marks are kept unchanged (`data-model.md Letter.char`, `Letter.user_marks`); a mark at the very start of the string with no base letter; round trip `join_letters(split_letters(s)) == s` up to mark order
-- [ ] T007 [MAINTAINER] Implement `split_letters` and `join_letters` (plus a small `Letter` dataclass) in `src/arabic_helper/text.py` so T006 passes. Hints:
+- [ ] T006 [AI] Write failing tests in `tests/unit/test_split.py` for `split_letters(text) -> list[Letter]` and `join_letters(letters) -> str` in `src/arabic_helper/text.py`. Cases: bare word; fully vowelled word; shadda + fatha on one letter (input in either order); Latin, digits, punctuation, spaces and line breaks pass through as `Letter`s with no marks; tatweel and Quranic marks are kept unchanged (`data-model.md Letter.char`, `Letter.user_marks`); Persian and Urdu letters outside the Arabic range (for example, پ, گ, ڈ) are non-Arabic `Letter`s; a mark at the very start of the string with no base letter; round trip `join_letters(split_letters(s)) == s` up to mark order
+- [ ] T007 [MAINTAINER] Implement `split_letters` and `join_letters` (plus a small `Letter` dataclass with `data-model.md Letter.char` and `Letter.user_marks`) in `src/arabic_helper/text.py` so T006 passes. Hints:
   - `unicodedata.combining(c)` is non-zero for combining marks, but only the eight marks listed in data-model.md are "handled"; other combining marks must still stay attached to their letter.
   - Unicode puts shadda *after* fatha/damma/kasra in canonical order (`unicodedata.normalize("NFC", …)`); decide whether marks are kept as typed or normalised, and make the round-trip test agree.
   - Decide what a leading mark with no base letter attaches to; the test from T006 records your choice.
@@ -66,7 +66,7 @@ are done.
   - Compare the *set* of handled marks per letter so mark order cannot cause false errors.
   - "Last Arabic letter of a word": think about which letter ends the word when punctuation, tatweel or a non-Arabic character follows it.
   - Check that the bare letters match before scoring; a silent misalignment would make every later number wrong.
-- [ ] T010 [AI] Add a CLI to `scripts/score.py`: `score.py --reference FILE --predicted FILE` prints accuracy with and without case endings, scoring line by line and totalling over all letters. No new logic beyond calling `letter_accuracy`
+- [ ] T010 [AI] Create `scripts/score_cli.py`: `score_cli.py --reference FILE --predicted FILE` imports `letter_accuracy` from `scripts/score.py` and prints accuracy with and without case endings, scoring line by line and totalling over all letters. No new logic beyond calling `letter_accuracy`; `scripts/score.py` itself is not edited by AI
 
 ### Test sets
 
@@ -81,14 +81,16 @@ are done.
 - [ ] T016 [P] [AI] Create `scripts/candidates/catt.py` with the same interface, loading CATT's encoder-only ONNX files (`eo_model_onnx.zip`, release v2) with plain `onnxruntime`, not `onnxruntime-gpu`, and porting its pre- and post-processing from the CATT repo
 - [ ] T017 [P] [AI] Create `scripts/candidates/libtashkeel.py` with the same interface, loading `crates/core/data/ort/model.onnx` from https://github.com/mush42/libtashkeel (pinned commit) and porting its input encoding and output decoding from the Rust source
 - [ ] T018 [P] [AI] Create `scripts/candidates/mishkal.py` with the same interface (baseline only; GPL-3.0, never imported by `src/`)
-- [ ] T019 [AI] Create `scripts/benchmark.py`. For each candidate it strips marks from each test set (WikiNews, CATT via `catt_test_file()`, learner set), runs `diacritize`, and scores with `letter_accuracy` in both forms. It times one typical sentence (median of 10 runs on CPU) and records the model file size. Then it applies research.md §1 "Selection rule" and "Ranking" (plain average of WikiNews and CATT with case endings) and the §2 overlap-flag rule (gap more than 3 points above the median gap). Output: a Markdown table on stdout, with flags shown but never changing the rank
+- [ ] T043 [AI] Write failing tests in `tests/unit/test_benchmark_rules.py` for pure functions in `scripts/benchmark.py`: `rank(results)` (plain average of WikiNews and CATT with case endings; flags do not change order); `overlap_flags(results)` (gap more than 3 points above the median gap flags WikiNews overlap, the reverse flags CATT overlap, exactly 3 points does not flag); `select(results)` (drops models at 2 s or more, picks the smallest that reaches 90% on WikiNews, otherwise the top-ranked within the speed limit, marked as a miss). Rules: research.md §1 "Selection rule", "Ranking" and §2 "Training-overlap flag"
+- [ ] T019 [AI] Create `scripts/benchmark.py`. For each candidate it strips marks from each test set (WikiNews, CATT via `catt_test_file()`, learner set), runs `diacritize`, and scores with `letter_accuracy` in both forms. It times one typical sentence (median of 10 runs on CPU) and records the model file size. Then it applies research.md §1 "Selection rule" and "Ranking" (plain average of WikiNews and CATT with case endings) and the §2 overlap-flag rule (gap more than 3 points above the median gap). Output: a Markdown table on stdout, with flags shown but never changing the rank. Put the rules in pure functions `rank`, `overlap_flags` and `select` so T043 passes
 - [ ] T020 [MAINTAINER] Run `uv sync --group benchmark && uv run python scripts/benchmark.py`, paste the table into `specs/001-arabic-tashkil/research.md` under a new "Benchmark results" heading, and record the chosen model with one paragraph of reasoning. Hints: check the learner-set column for obvious failures before trusting the averages; if no model reaches 90% on WikiNews, record the miss against SC-003 and do not lower the target
 
 ### Runtime model for the app
 
 - [ ] T021 [AI] Create `src/arabic_helper/download.py` with `ensure_model() -> Path`: if the chosen model file is missing from `ARABIC_HELPER_MODEL_DIR` (default `models/` under the project root, read from the environment or `.env`), download it from its pinned URL, check SHA-256, and return the path. No other network calls anywhere in `src/`
+- [ ] T044 [P] [AI] Write `tests/unit/test_download.py` for `ensure_model()` with the download function patched (no network): a cached file with the right SHA-256 is reused without downloading; a missing file is downloaded and checked; a download with the wrong SHA-256 raises a clear error and leaves no file behind
 - [ ] T022 [AI] Create `src/arabic_helper/model.py` with `predict(bare_text: str) -> str` for the chosen model: load it once with `onnxruntime`, using `CUDAExecutionProvider` only if it is in `onnxruntime.get_available_providers()` and CPU otherwise. Split long text into chunks the model can take and rejoin with the original whitespace. If a chunk's output letters differ from its input letters, return that chunk unchanged (research.md §4). Reuse the matching `scripts/candidates/` code, moved here without benchmark-only imports
-- [ ] T023 [P] [AI] Write `tests/unit/test_model.py`: `predict` returns the same bare letters as its input for the conftest sentences, and returns text with whitespace and line breaks intact
+- [ ] T023 [P] [AI] Write `tests/unit/test_model.py`: `predict` returns the same bare letters as its input for the conftest sentences, returns text with whitespace and line breaks intact, and returns the same output when called twice on the same input (spec edge case "presses the button again")
 
 **Checkpoint**: Model chosen and recorded; `predict()` works offline once the model is cached
 
@@ -104,16 +106,16 @@ same letters with vowels and the input box is unchanged; a fatha typed on ذ is 
 
 ### Tests for User Story 1 (write first, must fail)
 
-- [ ] T024 [US1] [AI] Write failing tests in `tests/unit/test_merge.py` for `merge_marks(user: list[Letter], model: list[Letter]) -> list[Letter]` in `src/arabic_helper/text.py`, one test per row of the merge-rule table in `data-model.md` (`Letter.user_marks`, `Letter.model_marks`). Also: the user's tanween is kept over the model's vowel; the user's sukun is kept; a shadda-only letter whose model output also has a shadda gets exactly one shadda; non-Arabic letters unchanged; result letters equal input letters (`VowelledResult.text`)
+- [ ] T024 [US1] [AI] Write failing tests in `tests/unit/test_merge.py` for `merge_marks(user: list[Letter], model: list[Letter]) -> list[Letter]` in `src/arabic_helper/text.py`, one test per row of the merge-rule table in `data-model.md` (`Letter.user_marks`, `Letter.model_marks`). Also: the user's tanween is kept over the model's vowel; the user's sukun is kept; a letter with a typed vowel but no shadda, where the model predicts shadda + vowel, is left exactly as typed (no shadda added); a shadda-only letter whose model output also has a shadda gets exactly one shadda; in fully vowelled input with a bare long-vowel letter, every typed mark is kept and the bare letter may gain the model's mark (do not assert the result equals the input); Persian and Urdu letters (پ, گ) are unchanged and get no marks; non-Arabic letters unchanged; result letters equal input letters (`VowelledResult.text`)
 - [ ] T025 [P] [US1] [AI] Write failing tests in `tests/integration/test_api_ok.py` using FastAPI `TestClient` with `model.predict` patched to a fake that adds fatha to every bare Arabic letter. Check `POST /api/tashkil` returns `{"status": "ok", "result": …}` per contracts/http-api.md "Guarantees": same base letters and whitespace, user vowels kept, `Hello 123 مرحبا!` keeps its Latin, digits and `!`
 
 ### Implementation for User Story 1
 
-- [ ] T026 [US1] [MAINTAINER] Implement `merge_marks` in `src/arabic_helper/text.py` so T024 passes. Hints:
+- [ ] T026 [US1] [MAINTAINER] Implement `merge_marks` in `src/arabic_helper/text.py` so T024 passes, following the merge-rule table for `data-model.md Letter.user_marks` and `Letter.model_marks`. Hints:
   - Treat shadda separately from the "vowel class" (fatha, damma, kasra, sukun and the three tanween); the rules only make sense once you split them.
   - Ask "did the user type anything from the vowel class on this letter?" first; the shadda-only case follows from that.
   - Output marks in one consistent order so `join_letters` gives a stable string.
-- [ ] T027 [US1] [AI] Create `src/arabic_helper/app.py`: a FastAPI app with `POST /api/tashkil` (request `{"text": str}`). On the ok path: `split_letters` → strip marks → `model.predict` → `split_letters` → `merge_marks` → `join_letters`. Serve `static/` at `/static` and `index.html` at `/`. Bind to `127.0.0.1` only. Makes T025 pass
+- [ ] T027 [US1] [AI] Create `src/arabic_helper/app.py`: a FastAPI app with `POST /api/tashkil` (request `{"text": str}`). On the ok path: `split_letters` → strip marks → `model.predict` → `split_letters` → `merge_marks` → `join_letters`, returning `data-model.md VowelledResult.text` as `result`. Serve `static/` at `/static` and `index.html` at `/`. Bind to `127.0.0.1` only. Never log or store request bodies or results (FR-010); uvicorn's access log shows only the path. Makes T025 pass
 - [ ] T028 [US1] [AI] Create `src/arabic_helper/__main__.py` with `main()`: read port from the environment or `.env` (default 8000), call `ensure_model()`, start uvicorn on `127.0.0.1`, and print the URL. This is the one start command `uv run arabic-helper` (constitution VII)
 - [ ] T029 [P] [US1] [AI] Create `src/arabic_helper/static/index.html`, `style.css` and `app.js` per contracts/ui.md: input box (`dir="rtl"`), Add vowels button, separate result box (`dir="rtl"`), bilingual labels, larger Arabic font, no external fonts, scripts or styles. `app.js` posts the input, shows `result` in the result box, and disables the button while waiting
 - [ ] T030 [P] [US1] [AI] Write `tests/perf/test_speed.py` using the real model (skipped with a clear message if the model is not cached): one ~20-word sentence through `POST /api/tashkil` takes under 2 s (SC-001); 2,000 Arabic characters take under 15 s (SC-002)
@@ -156,11 +158,11 @@ Arabic characters. Each shows the right message and the input is untouched.
 
 ### Implementation for User Story 3
 
-- [ ] T036 [US3] [MAINTAINER] Implement `check_input` in `src/arabic_helper/text.py` so T034 passes. Hints:
+- [ ] T036 [US3] [MAINTAINER] Implement `check_input` in `src/arabic_helper/text.py` so T034 passes, using `data-model.md InputText.text`, `InputText.length` and `InputText.has_arabic` and the check order there. Hints:
   - The order of checks is part of the spec; the "2,001 characters of English" test only passes in one order.
   - `str.strip()` handles the whitespace-only case, but the length check must use the original, unstripped text.
   - Write `has_arabic` from the letter range in data-model.md; watch for the one character inside that range that is not a letter.
-- [ ] T037 [US3] [AI] In `src/arabic_helper/app.py`, call `check_input` first and return the bilingual `empty`, `no_arabic` or `too_long` response from contracts/http-api.md without calling the model. Makes T035 pass
+- [ ] T037 [US3] [AI] In `src/arabic_helper/app.py`, call `check_input` first and return the bilingual `empty`, `no_arabic` or `too_long` response from contracts/http-api.md without calling the model, with fields `data-model.md Message.status`, `Message.en`, `Message.ar`, and `Message.length` and `Message.limit` on `too_long` only. Makes T035 pass
 - [ ] T038 [US3] [AI] In `src/arabic_helper/static/app.js` and `index.html`, add the message area and a live `n / 2,000` counter that turns highlighted when over the limit. Count characters with `[...text].length` so the page and server agree (`data-model.md InputText.length`). Show server messages; never change the input box or clear the result on a message (contracts/ui.md "Behaviour")
 
 **Checkpoint**: All three stories work independently
@@ -170,9 +172,9 @@ Arabic characters. Each shows the right message and the input is untouched.
 ## Phase 6: Polish & Cross-Cutting Concerns
 
 - [ ] T039 [P] [AI] Write `tests/integration/test_offline.py`: with the model cached, block outbound sockets (monkeypatch `socket.socket.connect` to raise for non-loopback addresses) and check that `POST /api/tashkil` still succeeds (FR-012)
-- [ ] T040 [P] [AI] Write `README.md`: what it does; requirements (Python 3.11+, uv, no GPU); the one command `uv run arabic-helper`; first run needs internet once for the model; optional `.env` settings; how to run tests, `score.py` and `benchmark.py`; the limitation from research.md §4; data sources and licences (WikiNews committed with permission; CATT set downloaded, not committed; learner set licences)
+- [ ] T040 [P] [AI] Write `README.md`: what it does; requirements (Python 3.11+, uv, no GPU); the one command `uv run arabic-helper`; first run needs internet once for the model; optional `.env` settings; how to run tests, `scripts/score_cli.py` and `scripts/benchmark.py`; the limitation from research.md §4; data sources and licences (WikiNews committed with permission; CATT set downloaded, not committed; learner set licences)
 - [ ] T041 [AI] Run `uv run pytest` and the automated checks in quickstart.md and fix any failures in AI-owned files; report failures in MAINTAINER files to the maintainer instead of fixing them
-- [ ] T042 [MAINTAINER] Do the 10 manual checks in quickstart.md on a fresh clone, including check 10 (offline). Note any failures in `specs/001-arabic-tashkil/research.md` under "Benchmark results" or as new tasks
+- [ ] T042 [MAINTAINER] Do the 10 manual checks in quickstart.md on a fresh clone, including check 10 (offline). Also time one person who has not used the app going from opening the page to copying a vowelled sentence, using only the on-screen text; it must take under 1 minute (SC-006). Note any failures in `specs/001-arabic-tashkil/research.md` under "Benchmark results" or as new tasks
 
 ---
 
@@ -182,8 +184,8 @@ Arabic characters. Each shows the right message and the input is untouched.
 
 - **Setup (Phase 1)**: no dependencies
 - **Foundational (Phase 2)**: needs Setup. Internal order: T006 → T007 → T008 → T009 → T010; the
-  test sets (T011–T013) and candidates (T014–T018) can run alongside; T019 needs T010–T018;
-  T020 needs T019; T021–T023 need T020
+  test sets (T011–T013) and candidates (T014–T018) can run alongside; T043 (tests) comes before T019;
+  T019 needs T010–T018 and T043; T020 needs T019; T021–T023 and T044 need T020
 - **US1 (Phase 3)**: needs Phase 2 (chosen model and `predict`)
 - **US2 (Phase 4)**: needs US1's page and endpoint (T027, T029)
 - **US3 (Phase 5)**: needs US1's endpoint and page (T027, T029); independent of US2
@@ -198,7 +200,8 @@ Arabic characters. Each shows the right message and the input is untouched.
 ### Parallel Opportunities
 
 - Setup: T003, T004 and T005 together
-- Foundational: T011, T012 and T013 together; T015–T018 together once T014 is done
+- Foundational: T011, T012 and T013 together; T015–T018 and T043 together once T014 is done; T044
+  alongside T022
 - US1: T025, T029 and T030 alongside T024 and T026
 - US3: T035 alongside T034
 - Polish: T039 and T040 together

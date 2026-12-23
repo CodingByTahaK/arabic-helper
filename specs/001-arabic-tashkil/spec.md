@@ -44,7 +44,9 @@ result shows the same letters in the same order with vowel marks added.
 2. **Given** the input contains Arabic mixed with numbers, punctuation or Latin words, **When** the
    user presses the button, **Then** the non-Arabic parts appear unchanged and in the same place.
 3. **Given** the input already has some vowel marks, **When** the user presses the button, **Then**
-   every mark the user supplied is still there, unchanged, and only missing marks are added.
+   every mark the user supplied is still there, unchanged. A letter with a typed vowel, sukun or
+   tanween is left exactly as typed. A letter with only a typed shadda keeps it and gains a vowel.
+   Letters the user left bare may gain marks.
 
 ---
 
@@ -98,7 +100,8 @@ characters of Arabic, and check that each shows the right message and nothing is
 ### Edge Cases
 
 - Input is exactly 2,000 characters: it is accepted and processed.
-- Input is fully vowelled already: the result is identical to the input.
+- Input is fully vowelled already: every mark the user typed is kept; letters left bare on purpose
+  (for example, long vowels) may still gain marks, so the result is not guaranteed to be identical.
 - Input contains only a single Arabic word or letter: it is processed normally.
 - Input contains line breaks or multiple paragraphs: line breaks and spacing are kept as they were.
 - Input contains tatweel (ـ), Arabic-Indic digits or Quranic marks: they are kept unchanged.
@@ -151,14 +154,13 @@ characters of Arabic, and check that each shows the right message and nothing is
   2 seconds on a typical laptop without special hardware.
 - **SC-002**: Input of the full 2,000 characters shows its result in under 15 seconds on the same
   kind of laptop.
-- **SC-003**: On the test split of a public Modern Standard Arabic vowelled corpus (chosen in the
-  plan), at least 90% of Arabic letters receive the correct vowel mark. Accuracy is reported twice:
+- **SC-003**: On a public, fully vowelled Modern Standard Arabic test set (chosen in the plan), at least 90% of Arabic letters receive the correct vowel mark. Accuracy is reported twice:
   once counting case endings (the mark on the last letter of each word) and once ignoring them. The
   90% target applies to the figure that counts case endings. A second public MSA test set is
   reported alongside in the same two forms, as a check against training overlap; it is not a
   separate target.
-- **SC-007**: Accuracy on a learner set of about 30 sentences, with vowels taken from a trusted
-  source, is reported alongside SC-003 in the same two forms (with and without case endings).
+- **SC-007**: Accuracy on a learner set of about 30 sentences (self-written or openly licensed,
+  with vowels checked by a teacher) is reported alongside SC-003 in the same two forms (with and without case endings).
 - **SC-004**: In 100% of test cases, the base letters, non-Arabic characters and user-supplied vowel
   marks in the result match the input exactly.
 - **SC-005**: In 100% of test cases with input over 2,000 characters, no text is lost or shortened.
@@ -175,6 +177,8 @@ characters of Arabic, and check that each shows the right message and nothing is
   is not required for this feature.
 - Over-length input is rejected with a message rather than partially processed, so nothing is ever
   cut off.
-- The 90% accuracy target (SC-003) is a starting default and can be tuned during planning when
-  candidate models are compared.
+- The 90% accuracy target (SC-003) is fixed. If no model reaches it, the best model is used and its
+  measured score is reported as a miss; the target is not lowered.
+- An internet connection is needed once, on first start, to download the model file. After that the
+  app works fully offline (FR-012); the user's text is never sent anywhere.
 - One user uses the app at a time on their own machine; no accounts or sign-in are needed.

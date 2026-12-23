@@ -38,7 +38,7 @@ Open http://127.0.0.1:8000. Optional settings (port, model folder) go in `.env`;
 
 ```bash
 uv run pytest                      # unit, API and speed tests
-uv run python scripts/score.py     # accuracy on all three test sets, with and without case endings
+uv run python scripts/score_cli.py --reference REF --predicted PRED  # accuracy, with and without case endings
 uv run python scripts/benchmark.py # compare shortlisted models (needs: uv sync --group benchmark)
 ```
 

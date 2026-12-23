@@ -58,7 +58,9 @@ machine; input of up to 2,000 characters, never trimmed
 - `scripts/score.py`: accuracy metric, with and without case endings
 
 **Boilerplate AI may write**: `app.py` (FastAPI wiring), `model.py` (runtime wrapper for the
-chosen model), `download.py`, `__main__.py`, the static page, the benchmark runner, README.
+chosen model), `download.py`, `__main__.py`, the static page, `scripts/score_cli.py` (command-line
+wrapper around `score.py`), the dataset downloader, the candidate wrappers, the benchmark runner,
+README.
 
 **Post-design re-check**: Pass. The Phase 1 design adds no dependencies, storage or services beyond
 those above.
@@ -96,14 +98,21 @@ src/arabic_helper/
     └── style.css
 scripts/
 ├── score.py                 # MAINTAINER: accuracy with and without case endings
+├── score_cli.py             # command-line wrapper: score.py on reference vs predicted files
+├── datasets.py              # downloads the CATT test file once into data/cache/
+├── candidates/              # one diacritize() wrapper per shortlisted model
+│   ├── ichkil.py
+│   ├── catt.py
+│   ├── libtashkeel.py
+│   └── mishkal.py
 └── benchmark.py             # runs shortlisted models on all test sets, times them, flags overlap
 data/
 ├── learner_set.tsv          # ~30 sentences with source and licence per row
-├── wikinews/                # WikiNewsTruth.txt + source note
+├── wikinews/                # WikiNewsTruth.txt + SOURCE.md (URL, commit, permission)
 └── cache/                   # git-ignored; CATT test file, downloaded once and reused
 models/                      # git-ignored model cache
 tests/
-├── unit/                    # text.py and score.py
+├── unit/                    # text.py, score.py, benchmark rules, download checksum
 ├── integration/             # API via FastAPI TestClient
 └── perf/                    # one-sentence speed check
 ```
