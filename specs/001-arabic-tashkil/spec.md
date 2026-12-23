@@ -154,7 +154,9 @@ characters of Arabic, and check that each shows the right message and nothing is
 - **SC-003**: On the test split of a public Modern Standard Arabic vowelled corpus (chosen in the
   plan), at least 90% of Arabic letters receive the correct vowel mark. Accuracy is reported twice:
   once counting case endings (the mark on the last letter of each word) and once ignoring them. The
-  90% target applies to the figure that counts case endings.
+  90% target applies to the figure that counts case endings. A second public MSA test set is
+  reported alongside in the same two forms, as a check against training overlap; it is not a
+  separate target.
 - **SC-007**: Accuracy on a learner set of about 30 sentences, with vowels taken from a trusted
   source, is reported alongside SC-003 in the same two forms (with and without case endings).
 - **SC-004**: In 100% of test cases, the base letters, non-Arabic characters and user-supplied vowel
