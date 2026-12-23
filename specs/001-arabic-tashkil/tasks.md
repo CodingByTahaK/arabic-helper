@@ -133,12 +133,12 @@ there. Paste the edited text back in and run again: the manual marks are kept.
 
 ### Tests for User Story 2
 
-- [ ] T031 [P] [US2] [AI] Write `tests/integration/test_api_rerun.py`: take a result, change some vowels and remove others, send it back to `POST /api/tashkil`, and check that every changed vowel is kept (Story 2, Scenario 3; uses T026)
+- [X] T031 [P] [US2] [AI] Write `tests/integration/test_api_rerun.py`: take a result, change some vowels and remove others, send it back to `POST /api/tashkil`, and check that every changed vowel is kept (Story 2, Scenario 3; uses T026)
 
 ### Implementation for User Story 2
 
-- [ ] T032 [US2] [AI] In `src/arabic_helper/static/` make the result box a plain editable `<textarea>` and add a Copy button («نسخ» / "Copy") that copies the box's current value via `navigator.clipboard.writeText`, with a `document.execCommand("copy")` fallback, and shows "Copied" / «تم النسخ» briefly (contracts/ui.md)
-- [ ] T033 [US2] [AI] Add the one-line limitation note under the result box in `src/arabic_helper/static/index.html`, in English and Arabic: the model does not see marks you typed, so other vowels in the word may not fit them (research.md §4)
+- [X] T032 [US2] [AI] In `src/arabic_helper/static/` make the result box a plain editable `<textarea>` and add a Copy button («نسخ» / "Copy") that copies the box's current value via `navigator.clipboard.writeText`, with a `document.execCommand("copy")` fallback, and shows "Copied" / «تم النسخ» briefly (contracts/ui.md)
+- [X] T033 [US2] [AI] Add the one-line limitation note under the result box in `src/arabic_helper/static/index.html`, in English and Arabic: the model does not see marks you typed, so other vowels in the word may not fit them (research.md §4)
 
 **Checkpoint**: US1 and US2 both work; edits survive copy and re-run
 
@@ -153,8 +153,8 @@ Arabic characters. Each shows the right message and the input is untouched.
 
 ### Tests for User Story 3 (write first, must fail)
 
-- [ ] T034 [US3] [AI] Write failing tests in `tests/unit/test_check.py` for `check_input(text: str) -> str` in `src/arabic_helper/text.py`, which returns `"empty"`, `"too_long"`, `"no_arabic"` or `"ok"` following the check order in `data-model.md` (`InputText.text`, `InputText.length`, `InputText.has_arabic`). Cases: `""`; spaces, tabs and newlines only; English only; digits and punctuation only; tatweel only (`no_arabic`); marks only with no letters (`no_arabic`); exactly 2,000 characters (`ok`); 2,001 characters (`too_long`); 2,001 characters of English (`too_long`, not `no_arabic`); a vowelled sentence where marks push the count over 2,000 (`too_long`)
-- [ ] T035 [P] [US3] [AI] Write failing tests in `tests/integration/test_api_messages.py` for the `empty`, `no_arabic` and `too_long` responses in contracts/http-api.md: `status`; non-empty `message.en` and `message.ar` (`data-model.md Message.en`, `Message.ar`); `length` and `limit` only on `too_long` (`Message.length`, `Message.limit`); the model is not called for any of them (assert the patched `predict` was never called)
+- [X] T034 [US3] [AI] Write failing tests in `tests/unit/test_check.py` for `check_input(text: str) -> str` in `src/arabic_helper/text.py`, which returns `"empty"`, `"too_long"`, `"no_arabic"` or `"ok"` following the check order in `data-model.md` (`InputText.text`, `InputText.length`, `InputText.has_arabic`). Cases: `""`; spaces, tabs and newlines only; English only; digits and punctuation only; tatweel only (`no_arabic`); marks only with no letters (`no_arabic`); exactly 2,000 characters (`ok`); 2,001 characters (`too_long`); 2,001 characters of English (`too_long`, not `no_arabic`); a vowelled sentence where marks push the count over 2,000 (`too_long`)
+- [X] T035 [P] [US3] [AI] Write failing tests in `tests/integration/test_api_messages.py` for the `empty`, `no_arabic` and `too_long` responses in contracts/http-api.md: `status`; non-empty `message.en` and `message.ar` (`data-model.md Message.en`, `Message.ar`); `length` and `limit` only on `too_long` (`Message.length`, `Message.limit`); the model is not called for any of them (assert the patched `predict` was never called)
 
 ### Implementation for User Story 3
 

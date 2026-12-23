@@ -1,14 +1,9 @@
 """POST /api/tashkil, ok path (T025). Guarantees: contracts/http-api.md.
 
-model.predict is replaced by a fake that adds a fatha to every Arabic letter, so these tests
-need neither the model file nor a network. app.py must call the model as `model.predict(...)`
-(module attribute), so that the patch below takes effect.
+Uses the fake model and client from conftest.py.
 """
 
 import unicodedata
-
-import pytest
-from fastapi.testclient import TestClient
 
 FATHA = "\u064e"
 DAMMA = "\u064f"
@@ -16,34 +11,8 @@ SHADDA = "\u0651"
 SUKUN = "\u0652"
 
 
-def is_arabic_letter(char: str) -> bool:
-    return "\u0621" <= char <= "\u064a" and char != "\u0640"
-
-
 def letters(text: str) -> str:
     return "".join(c for c in text if not unicodedata.combining(c))
-
-
-@pytest.fixture
-def model_inputs(monkeypatch):
-    """Patch model.predict with the fake; returns the list of texts it was called with."""
-    from arabic_helper import model
-
-    calls = []
-
-    def fake_predict(bare_text: str) -> str:
-        calls.append(bare_text)
-        return "".join(c + FATHA if is_arabic_letter(c) else c for c in bare_text)
-
-    monkeypatch.setattr(model, "predict", fake_predict)
-    return calls
-
-
-@pytest.fixture
-def client(model_inputs):
-    from arabic_helper.app import app
-
-    return TestClient(app)
 
 
 def tashkil(client, text: str) -> dict:

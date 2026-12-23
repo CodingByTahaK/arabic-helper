@@ -16,30 +16,62 @@ body {
   background: var(--background);
   color: var(--text);
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
-  line-height: 1.5;
+  line-height: 1.4;
 }
 
+/* Sized so the input, button and result fit in a laptop browser window (about 650px tall). */
 main {
   max-width: 48rem;
   margin: 0 auto;
-  padding: 2rem 1rem;
+  padding: 1rem;
 }
 
 h1 {
-  font-size: 1.5rem;
-  margin: 0 0 1.5rem;
+  font-size: 1.35rem;
+  margin: 0 0 0.5rem;
 }
 
+h1,
 label,
-button {
+button,
+.hint {
   display: flex;
-  gap: 0.75rem;
+  flex-wrap: wrap;
+  column-gap: 0.75rem;
   align-items: baseline;
 }
 
 label {
-  margin: 1.25rem 0 0.4rem;
+  margin: 0.5rem 0 0.25rem;
   font-weight: 600;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-top: 0.5rem;
+}
+
+.row label {
+  margin-bottom: 0.25rem;
+}
+
+.copy {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  margin-bottom: 0.25rem;
+}
+
+.copy .hint[hidden] {
+  display: none;
+}
+
+.hint {
+  margin: 0.25rem 0 0;
+  color: var(--muted);
+  font-size: 0.85rem;
 }
 
 [lang="ar"] {
@@ -47,20 +79,20 @@ label {
 }
 
 h1 [lang="ar"],
-label [lang="ar"],
-button [lang="ar"] {
+label [lang="ar"] {
   color: var(--muted);
   font-weight: normal;
 }
 
 textarea {
+  display: block;
   width: 100%;
-  padding: 0.75rem;
+  padding: 0.4rem 0.75rem;
   border: 1px solid var(--border);
   border-radius: 6px;
-  /* Larger Arabic text so the marks are readable. */
-  font-size: 1.75rem;
-  line-height: 2.2;
+  /* Larger Arabic text so the marks are readable; rows="5" sets the height. */
+  font-size: 1.4rem;
+  line-height: 1.65;
   resize: vertical;
 }
 
@@ -71,9 +103,9 @@ button:focus-visible {
 }
 
 button {
-  margin-top: 1rem;
-  padding: 0.6rem 1.2rem;
-  border: none;
+  margin-top: 0.6rem;
+  padding: 0.5rem 1.1rem;
+  border: 1px solid var(--accent);
   border-radius: 6px;
   background: var(--accent);
   color: #ffffff;
@@ -81,8 +113,12 @@ button {
   cursor: pointer;
 }
 
-button [lang="ar"] {
-  color: #ffffff;
+button.secondary {
+  margin: 0;
+  padding: 0.25rem 0.8rem;
+  background: var(--background);
+  color: var(--accent);
+  font-size: 0.9rem;
 }
 
 button:disabled {

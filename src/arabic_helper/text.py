@@ -60,3 +60,17 @@ def merge_marks(user: list[Letter], model: list[Letter]) -> list[Letter]:
                 )
         merged.append(Letter(typed.char, marks))
     return merged
+
+
+MAX_LENGTH = 2000
+
+
+def check_input(text: str) -> str:
+    """Return "empty", "too_long", "no_arabic" or "ok", checked in that order."""
+    if not text.strip():
+        return "empty"
+    if len(text) > MAX_LENGTH:
+        return "too_long"
+    if not any(is_arabic_letter(char) for char in text):
+        return "no_arabic"
+    return "ok"

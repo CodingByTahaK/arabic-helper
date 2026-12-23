@@ -11,14 +11,34 @@
     <h1>Arabic Helper <span lang="ar" dir="rtl">مساعد العربية</span></h1>
 
     <label for="input">Arabic text <span lang="ar" dir="rtl">النص العربي</span></label>
-    <textarea id="input" lang="ar" dir="rtl" rows="6" spellcheck="false"></textarea>
+    <textarea id="input" lang="ar" dir="rtl" rows="5" spellcheck="false"
+              aria-describedby="tip"></textarea>
+    <p id="tip" class="hint">
+      Tip: full sentences give better results than single words.
+      <span lang="ar" dir="rtl">نصيحة: الجمل الكاملة تعطي نتائج أفضل من الكلمات المفردة.</span>
+    </p>
 
     <button id="add-vowels" type="button">
       Add vowels <span lang="ar" dir="rtl">أضف التشكيل</span>
     </button>
 
-    <label for="result">With vowels <span lang="ar" dir="rtl">مع التشكيل</span></label>
-    <textarea id="result" lang="ar" dir="rtl" rows="6" spellcheck="false"></textarea>
+    <div class="row">
+      <label for="result">With vowels <span lang="ar" dir="rtl">مع التشكيل</span></label>
+      <span class="copy">
+        <span id="copied" class="hint" role="status" hidden>
+          Copied <span lang="ar" dir="rtl">تم النسخ</span>
+        </span>
+        <button id="copy" type="button" class="secondary">
+          Copy <span lang="ar" dir="rtl">نسخ</span>
+        </button>
+      </span>
+    </div>
+    <textarea id="result" lang="ar" dir="rtl" rows="5" spellcheck="false"
+              aria-describedby="note"></textarea>
+    <p id="note" class="hint">
+      The model does not see marks you typed, so other vowels in the word may not fit them.
+      <span lang="ar" dir="rtl">لا يرى النموذج الحركات التي كتبتها، لذا قد لا تتوافق معها بقية حركات الكلمة.</span>
+    </p>
   </main>
   <script src="/static/app.js"></script>
 </body>
