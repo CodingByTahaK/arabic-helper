@@ -10,7 +10,7 @@ Learners paste Arabic text and get the same text back with tashkil in a separate
 they can copy. The app is one small local web app: a FastAPI server serves one plain HTML/CSS/JS
 page and a single JSON endpoint. A small diacritization model runs locally through `onnxruntime`
 on the CPU. The model is not chosen yet: [research.md](./research.md) shortlists candidates, and an
-early task benchmarks them once the maintainer has written the scoring script. User-typed marks are
+early task benchmarks them once the scoring script is written. User-typed marks are
 kept by stripping marks before the model runs and merging the user's marks back afterwards.
 
 ## Technical Context
@@ -51,16 +51,10 @@ machine; input of up to 2,000 characters, never trimmed
 | V | Secrets in .env | Pass | No secrets needed; optional settings (port, model folder) read from `.env`, which is git-ignored; `.env.example` committed |
 | VI | Tested core | Pass | Unit tests for input checks, mark merging and the accuracy metric; API and speed tests |
 | VII | One-command start | Pass | `uv run arabic-helper` installs dependencies, downloads the model on first run and starts the app |
-| VIII | Maintainer writes the core | Pass | Core modules listed below are written by the maintainer; AI writes wiring, page, download and README |
 
-**Core logic written by the maintainer** (constitution VIII):
+**Core logic** (unit-tested, constitution VI):
 - `src/arabic_helper/text.py`: input checks (empty, no Arabic, length), mark stripping and merging
 - `scripts/score.py`: accuracy metric, with and without case endings
-
-**Boilerplate AI may write**: `app.py` (FastAPI wiring), `model.py` (runtime wrapper for the
-chosen model), `download.py`, `__main__.py`, the static page, `scripts/score_cli.py` (command-line
-wrapper around `score.py`), the dataset downloader, the candidate wrappers, the benchmark runner,
-README.
 
 **Post-design re-check**: Pass. The Phase 1 design adds no dependencies, storage or services beyond
 those above.
@@ -89,7 +83,7 @@ pyproject.toml               # uv project; script entry: arabic-helper
 src/arabic_helper/
 ├── __main__.py              # start command: ensure model, start uvicorn
 ├── app.py                   # FastAPI app: GET / and POST /api/tashkil
-├── text.py                  # MAINTAINER: input checks, strip and merge marks
+├── text.py                  # core: input checks, strip and merge marks
 ├── model.py                 # load the chosen ONNX model, predict marks for bare text
 ├── download.py              # one-time model download into models/
 └── static/
@@ -97,7 +91,7 @@ src/arabic_helper/
     ├── app.js
     └── style.css
 scripts/
-├── score.py                 # MAINTAINER: accuracy with and without case endings
+├── score.py                 # core: accuracy with and without case endings
 ├── score_cli.py             # command-line wrapper: score.py on reference vs predicted files
 ├── datasets.py              # downloads the CATT test file once into data/cache/
 ├── candidates/              # one diacritize() wrapper per shortlisted model

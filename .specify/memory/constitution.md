@@ -1,9 +1,11 @@
 <!--
 Sync Impact Report
-- Version change: (template) → 1.0.0
-- Principles: template placeholders replaced with 8 user-defined principles (I–VIII)
-- Added sections: none beyond Core Principles and Governance
-- Removed sections: template SECTION_2 and SECTION_3 (user asked for no other rules)
+- Version change: 1.0.0 → 2.0.0 (MAJOR: a principle was removed)
+- Removed principles: VIII. Maintainer Writes the Core
+- Principles I–VII unchanged
+- Templates: no changes needed (.specify/templates do not mention principle VIII)
+- Follow-up: references to principle VIII removed from specs/001-arabic-tashkil (plan, tasks,
+  data model, research) and from test docstrings
 - Follow-up TODOs: none
 -->
 
@@ -43,13 +45,9 @@ Core functions MUST have tests.
 Anyone MUST be able to run the app from a fresh clone by following the README, with one command
 to start it.
 
-### VIII. Maintainer Writes the Core
-
-The maintainer writes the core logic. AI explains, reviews and writes boilerplate.
-
 ## Governance
 
 This constitution overrides other practices. Changes are made by editing this file and bumping the
 version (MAJOR: remove or redefine a principle; MINOR: add a principle; PATCH: wording only).
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-22 | **Last Amended**: 2026-12-22
+**Version**: 2.0.0 | **Ratified**: 2026-12-22 | **Last Amended**: 2026-12-23

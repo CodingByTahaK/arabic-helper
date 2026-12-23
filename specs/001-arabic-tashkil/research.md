@@ -229,7 +229,7 @@ the CATT set, which the authors put down to GPT-4 having been trained on WikiNew
 - **Use**: A sanity check reported alongside the public sets (SC-007). It is not a pass/fail gate
   and is never used to rank models or break ties.
 
-### Accuracy definition (implemented by the maintainer in `scripts/score.py`)
+### Accuracy definition (in `scripts/score.py`)
 
 - Letter accuracy = share of Arabic letters whose predicted marks exactly match the reference marks
   (a letter with no mark counts as the class "no mark").

@@ -58,6 +58,11 @@ right:
 | WikiNews | 96.6% | 97.9% |
 | CATT benchmark | 91.6% | 91.2% |
 
+The CATT score is lower without case endings because the CATT reference often leaves the short
+vowel before a long vowel (ا, و, ي, ى) unmarked, which counts against the model on letters inside
+words; skipping those letters lifts it to 96.7%
+([sensitivity check](specs/001-arabic-tashkil/research.md#sensitivity-check-catt-without-unmarked-short-vowels-before-long-vowels)).
+
 One sentence takes well under a second on a laptop CPU. The full results, the other candidates and
 why ichkil was chosen are in
 [`specs/001-arabic-tashkil/research.md`](specs/001-arabic-tashkil/research.md).

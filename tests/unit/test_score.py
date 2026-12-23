@@ -1,4 +1,4 @@
-"""Tests for letter_accuracy (T008; implemented by the maintainer in T009).
+"""Tests for letter_accuracy (T008; implemented in T009).
 
 Definition: research.md §2 "Accuracy definition". Only Arabic letters are scored, a
 letter with no mark counts as the class "no mark", and "without case endings" leaves

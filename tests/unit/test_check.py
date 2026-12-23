@@ -1,4 +1,4 @@
-"""Tests for check_input (T034; implemented by the maintainer in T036).
+"""Tests for check_input (T034; implemented in T036).
 
 Rules: data-model.md InputText (InputText.text, InputText.length, InputText.has_arabic) and the
 "Checks, in order" list there. The limit is 2,000 characters, counting every character.

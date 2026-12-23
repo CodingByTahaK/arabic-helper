@@ -1,4 +1,4 @@
-"""Tests for split_letters and join_letters (T006; implemented by the maintainer in T007).
+"""Tests for split_letters and join_letters (T006; implemented in T007).
 
 See data-model.md "Letter" (Letter.char, Letter.user_marks). Mark order inside a letter
 is left to the implementation, so marks are compared as sets and round trips are
@@ -101,7 +101,7 @@ def test_persian_and_urdu_letters_are_separate_letters():
 
 
 def test_leading_mark_without_a_base_letter_is_not_lost():
-    # Where the stray mark is attached is the maintainer's choice (see T007);
+    # Where the stray mark is attached is left to the implementation (see T007);
     # it only has to survive a round trip.
     text = f"{FATHA}ب"
     letters = split_letters(text)

@@ -12,7 +12,7 @@ The text the user typed or pasted.
 | `length` | Number of characters in `text` | Every character counts, including marks, spaces and line breaks |
 | `has_arabic` | Whether `text` contains at least one Arabic letter | Arabic letters are the base letters U+0621–U+064A except tatweel U+0640 (plus alef wasla U+0671); marks, tatweel and digits do not count |
 
-**Checks, in order** (written by the maintainer in `text.py`):
+**Checks, in order** (in `text.py`):
 
 1. `text` is empty or whitespace only → status `empty`
 2. `length` > 2,000 → status `too_long` (text is not processed or trimmed)
@@ -41,7 +41,7 @@ order, or `merge_marks` raises `ValueError`.
 tanween fath U+064B, damm U+064C, kasr U+064D. Any other combining mark (for example, Quranic
 marks) is kept unchanged and is never added by the model.
 
-**Merge rule** (written by the maintainer in `text.py`):
+**Merge rule** (in `text.py`):
 
 | User typed on this letter | Result |
 |---------------------------|--------|
