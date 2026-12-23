@@ -1,12 +1,27 @@
 # Feature Specification: Add Tashkil to Arabic Text
 
-**Feature Branch**: `001-arabic-tashkil`
+**Feature Branch**: `001-tashkil`
 
 **Created**: 2026-12-22
 
 **Status**: Draft
 
 **Input**: User description: "Add tashkil to Arabic text. This is for Arabic learners who can read the letters but don't know the short vowels. They paste Arabic text, press a button, and see the same text with vowels added. They can correct any vowel by hand and copy the result. If the box is empty or has no Arabic in it, display a short message on how to get started. If the text already has some vowels, keep them. It accepts up to 2,000 characters. If the text is longer, it says so and does not cut anything off silently. Audio, translation and reading text from images are not part of this feature"
+
+## Clarifications
+
+### Session 2026-12-22
+
+- Q: Should the user's text be processed entirely on their own computer, or can it be sent to an
+  online service? → A: Entirely local; works offline and text never leaves the machine.
+- Q: Should the vowelled result replace the input text, or appear in a separate box? → A: Separate
+  box; the original stays as typed and the editable result appears in its own box.
+- Q: Which sentences should be used to measure the accuracy target? → A: Both. The main measure is
+  the test split of a public Modern Standard Arabic vowelled corpus (which one is chosen in the
+  plan). A second check uses about 30 learner-level sentences with vowels taken from a trusted
+  source.
+- Q: What language should the app's buttons and messages be in? → A: English and Arabic side by
+  side.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -24,7 +39,8 @@ result shows the same letters in the same order with vowel marks added.
 **Acceptance Scenarios**:
 
 1. **Given** the input box contains unvowelled Arabic text, **When** the user presses the button,
-   **Then** the result shows the same text with tashkil added to the Arabic letters.
+   **Then** a separate result box shows the same text with tashkil added to the Arabic letters, and
+   the input box still shows the original text.
 2. **Given** the input contains Arabic mixed with numbers, punctuation or Latin words, **When** the
    user presses the button, **Then** the non-Arabic parts appear unchanged and in the same place.
 3. **Given** the input already has some vowel marks, **When** the user presses the button, **Then**
@@ -49,8 +65,8 @@ another application, and check the pasted text includes the correction.
    **Then** the result shows the edit immediately.
 2. **Given** the user has edited the result, **When** they press copy, **Then** the clipboard holds
    the edited text exactly as shown, including all marks.
-3. **Given** the user has edited the result, **When** they run tashkil again on that text, **Then**
-   their manual marks are kept (as in Story 1, Scenario 3).
+3. **Given** the user has edited the result, **When** they paste it into the input box and run
+   tashkil again, **Then** their manual marks are kept (as in Story 1, Scenario 3).
 
 ---
 
@@ -101,6 +117,10 @@ characters of Arabic, and check that each shows the right message and nothing is
 - **FR-003**: System MUST keep the base letters, word order, spacing, line breaks and all non-Arabic
   characters exactly as input; only vowel marks may be added.
 - **FR-004**: System MUST keep every vowel mark already present in the input unchanged.
+- **FR-013**: System MUST show the vowelled result in a separate result box. The input box MUST keep
+  the original text exactly as the user entered it.
+- **FR-014**: Every button label and message (including the getting-started and too-long messages)
+  MUST be shown in both English and Arabic, side by side. Arabic text MUST display right-to-left.
 - **FR-005**: Users MUST be able to edit the result by hand, including changing, adding or removing
   any vowel mark.
 - **FR-006**: Users MUST be able to copy the result, as currently shown including edits, with one
@@ -112,6 +132,8 @@ characters of Arabic, and check that each shows the right message and nothing is
 - **FR-009**: When input exceeds 2,000 characters, System MUST tell the user the limit and the current
   length, MUST NOT process or shorten the text, and MUST leave the full input in the box.
 - **FR-010**: System MUST NOT store or keep the user's text after the session.
+- **FR-012**: System MUST add tashkil entirely on the user's own machine. It MUST work with no
+  internet connection, and the user's text MUST NOT be sent to any outside service.
 - **FR-011**: Audio playback, translation and reading text from images are out of scope and MUST NOT
   be part of this feature.
 
@@ -129,8 +151,12 @@ characters of Arabic, and check that each shows the right message and nothing is
   2 seconds on a typical laptop without special hardware.
 - **SC-002**: Input of the full 2,000 characters shows its result in under 15 seconds on the same
   kind of laptop.
-- **SC-003**: On a reference set of Modern Standard Arabic sentences, at least 95% of Arabic letters
-  receive the correct vowel mark.
+- **SC-003**: On the test split of a public Modern Standard Arabic vowelled corpus (chosen in the
+  plan), at least 90% of Arabic letters receive the correct vowel mark. Accuracy is reported twice:
+  once counting case endings (the mark on the last letter of each word) and once ignoring them. The
+  90% target applies to the figure that counts case endings.
+- **SC-007**: Accuracy on a learner set of about 30 sentences, with vowels taken from a trusted
+  source, is reported alongside SC-003 in the same two forms (with and without case endings).
 - **SC-004**: In 100% of test cases, the base letters, non-Arabic characters and user-supplied vowel
   marks in the result match the input exactly.
 - **SC-005**: In 100% of test cases with input over 2,000 characters, no text is lost or shortened.
@@ -147,6 +173,6 @@ characters of Arabic, and check that each shows the right message and nothing is
   is not required for this feature.
 - Over-length input is rejected with a message rather than partially processed, so nothing is ever
   cut off.
-- The 95% accuracy target (SC-003) is a starting default and can be tuned during planning when
+- The 90% accuracy target (SC-003) is a starting default and can be tuned during planning when
   candidate models are compared.
 - One user uses the app at a time on their own machine; no accounts or sign-in are needed.

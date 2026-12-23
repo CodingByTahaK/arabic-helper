@@ -32,6 +32,6 @@
 ## Notes
 
 - Passed on first validation pass. Judgment calls the user may want to revisit are listed in the
-  spec's Assumptions section (over-length input rejected rather than partially processed; 95% letter
-  accuracy target; case endings included; hand correction by direct text editing).
+  spec's Assumptions section (over-length input rejected rather than partially processed; 90% letter
+  accuracy target, reported with and without case endings; case endings included; hand correction by direct text editing).
 - Items marked incomplete require spec updates before `/speckit-clarify` or `/speckit-plan`
