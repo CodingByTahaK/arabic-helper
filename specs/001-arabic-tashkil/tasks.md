@@ -33,11 +33,11 @@ before any web page is written. Phases 3–5 follow the user stories in priority
 
 **Purpose**: Project skeleton that every later task builds on
 
-- [ ] T001 [AI] Create `pyproject.toml` for a `uv` project named `arabic-helper` (Python ≥3.11, `src/` layout, package `arabic_helper`, script entry `arabic-helper = "arabic_helper.__main__:main"`). Runtime deps: fastapi, uvicorn, onnxruntime, numpy. Dev group: pytest, httpx. Empty optional `benchmark` group to fill in T014. Justify each dep in a comment that links research.md §3
-- [ ] T002 [AI] Create the folder layout from plan.md "Source Code" with empty `__init__.py` files: `src/arabic_helper/`, `src/arabic_helper/static/`, `scripts/`, `data/`, `tests/unit/`, `tests/integration/`, `tests/perf/`
-- [ ] T003 [P] [AI] Create `.gitignore` with `.env`, `models/`, `data/cache/`, `.venv/`, `__pycache__/`, `.pytest_cache/`
-- [ ] T004 [P] [AI] Create `.env.example` with `ARABIC_HELPER_PORT=8000` and `ARABIC_HELPER_MODEL_DIR=models` (both optional, no secrets), plus a short comment that `.env` is never committed (constitution V)
-- [ ] T005 [P] [AI] Create `tests/conftest.py` with shared fixtures: a few short Arabic sentences (bare and fully vowelled) and a helper that builds a string of exactly N Arabic characters
+- [X] T001 [AI] Create `pyproject.toml` for a `uv` project named `arabic-helper` (Python ≥3.11, `src/` layout, package `arabic_helper`, script entry `arabic-helper = "arabic_helper.__main__:main"`). Runtime deps: fastapi, uvicorn, onnxruntime, numpy. Dev group: pytest, httpx. Empty optional `benchmark` group to fill in T014. Justify each dep in a comment that links research.md §3
+- [X] T002 [AI] Create the folder layout from plan.md "Source Code" with empty `__init__.py` files: `src/arabic_helper/`, `src/arabic_helper/static/`, `scripts/`, `data/`, `tests/unit/`, `tests/integration/`, `tests/perf/`
+- [X] T003 [P] [AI] Create `.gitignore` with `.env`, `models/`, `data/cache/`, `.venv/`, `__pycache__/`, `.pytest_cache/`
+- [X] T004 [P] [AI] Create `.env.example` with `ARABIC_HELPER_PORT=8000` and `ARABIC_HELPER_MODEL_DIR=models` (both optional, no secrets), plus a short comment that `.env` is never committed (constitution V)
+- [X] T005 [P] [AI] Create `tests/conftest.py` with shared fixtures: a few short Arabic sentences (bare and fully vowelled) and a helper that builds a string of exactly N Arabic characters
 
 **Checkpoint**: `uv run pytest` runs and collects zero tests without error
 
@@ -53,7 +53,7 @@ are done.
 
 ### Splitting letters and marks (shared by scoring and merging)
 
-- [ ] T006 [AI] Write failing tests in `tests/unit/test_split.py` for `split_letters(text) -> list[Letter]` and `join_letters(letters) -> str` in `src/arabic_helper/text.py`. Cases: bare word; fully vowelled word; shadda + fatha on one letter (input in either order); Latin, digits, punctuation, spaces and line breaks pass through as `Letter`s with no marks; tatweel and Quranic marks are kept unchanged (`data-model.md Letter.char`, `Letter.user_marks`); Persian and Urdu letters outside the Arabic range (for example, پ, گ, ڈ) are non-Arabic `Letter`s; a mark at the very start of the string with no base letter; round trip `join_letters(split_letters(s)) == s` up to mark order
+- [X] T006 [AI] Write failing tests in `tests/unit/test_split.py` for `split_letters(text) -> list[Letter]` and `join_letters(letters) -> str` in `src/arabic_helper/text.py`. Cases: bare word; fully vowelled word; shadda + fatha on one letter (input in either order); Latin, digits, punctuation, spaces and line breaks pass through as `Letter`s with no marks; tatweel and Quranic marks are kept unchanged (`data-model.md Letter.char`, `Letter.user_marks`); Persian and Urdu letters outside the Arabic range (for example, پ, گ, ڈ) are non-Arabic `Letter`s; a mark at the very start of the string with no base letter; round trip `join_letters(split_letters(s)) == s` up to mark order
 - [ ] T007 [MAINTAINER] Implement `split_letters` and `join_letters` (plus a small `Letter` dataclass with `data-model.md Letter.char` and `Letter.user_marks`) in `src/arabic_helper/text.py` so T006 passes. Hints:
   - `unicodedata.combining(c)` is non-zero for combining marks, but only the eight marks listed in data-model.md are "handled"; other combining marks must still stay attached to their letter.
   - Unicode puts shadda *after* fatha/damma/kasra in canonical order (`unicodedata.normalize("NFC", …)`); decide whether marks are kept as typed or normalised, and make the round-trip test agree.
